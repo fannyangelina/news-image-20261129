@@ -1,38 +1,30 @@
-# news-image-20261129
+# The World in One Day — Sunday 29 November 2026
 
-[![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![rank](https://make.fun/badge/news-image-20261129/fannyangelina/news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![reward](https://make.fun/badge/news-image-20261129/fannyangelina/news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+A single-image newspaper front page summing up **39 dated stories from Sunday 29 November 2026** — the results edition. One PNG, 1024×1024, drawn entirely from code: no photos, no fonts, no network calls.
 
-**THE WORLD IN ONE DAY — Sunday 29 November 2026.** One PNG, 1024×1024, drawn entirely by code: 39 dated stories from Sunday 29 November 2026 — 14 hero stories with a "why it matters" line and a status badge (CONFIRMED / OFFICIAL / REPORTED / CLAIM), plus 25 more dated stories, a KPI strip of six verified numbers, a region tally that sums exactly to 39, an hour-by-hour UTC timeline, a numbered-pin world map, and a DATE CHECK box that defines the status labels and corrects the day's most-cited wrong numbers.
+## The three results that lead the page
 
-The day in one line: Spain votes in a snap election the far right may decide · Iran claims another tanker hit a mine off Hormuz · Taiwan's final count keeps Taipei blue.
+- **Spain votes:** the PP wins with 133 seats (32.6%) on 98.0% counted; Sánchez concedes. PP + Vox + UPN = 187, over the 176-seat majority.
+- **OPEC+:** no 2027 quota table published; the decision is deferred to 6 June 2027. Q1 2027 targets unchanged, per delegates. Brent closed Friday at $95.44.
+- **Formula 1, Qatar GP:** Kimi Antonelli (Mercedes) wins by 31.476s from George Russell; Antonelli is already the 2026 world champion and Mercedes the constructors' champions.
 
-## Run it
+## What is on the page
+
+- Masthead, red subhead, and a 6-box KPI strip (133 / 187 / 52 / $95.44 / 10 / 2–1).
+- A 10-region tally that sums exactly to the 39 stories: World 1, Europe 13, Asia-Pacific 8, Middle East 6, Americas 1, Africa 1, Business 2, Sport 5, Science/Tech 1, Weather 1.
+- A "Sunday in UTC" timeline (03:40–19:00), 14 hero stories with a "Why it matters" line and a source, a world map with 14 numbered pins, 25 more dated stories, and a red **DATE CHECK** box that states what is confirmed, what is still provisional (Spain, 98.0% counted at 22:36 UTC), what early wires got wrong (PP 134 / Vox 53; Davis Cup reported as a Spain win), and what belongs to other days (Brentford 4–0 Man Utd and the LA quake, 28 Nov; France's recession and Uganda's Ebola trial, 27 Nov).
+
+Every story is dated 29 November 2026. Every number was re-verified against at least two independent sources before it was written into the code: Spain's Interior Ministry live count and Reuters, OPEC's official statement and Reuters/Bloomberg delegates, the FIA and Formula 1 / Autosport timing, the Swiss Federal Statistical Office, and the wires (AP, AFP, Reuters, BBC) for the rest.
+
+## How to run
 
 ```sh
 node main.ts
 ```
 
-Requires Node 22. Writes `entry.png` to `$MAKEFUN_OUTPUT_DIR` (default `/output`). Stdlib only (`node:fs`, `node:path`, `node:zlib`) — no network, no external files, no dependencies. The program embeds all story data and a hand-authored stroke font, draws the page with a tiny software rasterizer, and encodes the PNG itself (zlib level 9, filter none). Deterministic: two runs write identical bytes.
+Requires Node 22 or later. The script reads the `MAKEFUN_OUTPUT_DIR` environment variable (default `out`) and writes `entry.png` there: a 1024×1024 PNG, about 63 KB. It uses only the Node standard library (`node:zlib`, `node:fs`) — the PNG encoder, the stroke font, and the whole layout are written from scratch in `main.ts`. The output is deterministic: two runs produce byte-identical files.
 
-## How it is built
+## Files
 
-- `main.ts` — everything: PNG encoder (CRC32 + chunk writer), a canvas (rect/line/poly/circle/fillPoly), a hand-drawn proportional stroke font (cap height 10 grid units, descenders to 13, plus accented letters), the verified story data, and the layout.
-- Every number in the image was verified on 29 Nov 2026 from the named source (Reuters, AP, AFP, BBC, USGS, ATP, F1, NASA, CEC, INE, MSF, ONS, and others — each story names its source on the page). Status badges say how solid each story is: CONFIRMED = official count or agency figure; OFFICIAL = government/military statement; REPORTED = wires and aid groups, not independently verified; CLAIM = one side's word only.
-- The region tally is thematic and sums exactly to 39: World 1 · Europe 13 · Asia-Pacific 8 · Middle East 6 · Americas 1 · Africa 1 · Business 2 · Sport 5 · Science/Tech 1 · Weather 1.
-- All drawings are original flat abstract strips (bars, waves, steps, arcs, dots, seismograph, court, track) — no photographs, no copied artwork.
-
-## Verification
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/run1 node main.ts
-MAKEFUN_OUTPUT_DIR=/tmp/run2 node main.ts
-sha256sum /tmp/run1/entry.png /tmp/run2/entry.png
-# fa2db1bba18f9080910a418a469f189135bf0b4c2e48db04c2829022c656e2da  (both runs)
-# 72,253 bytes, 1024×1024
-```
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=fannyangelina&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129) · AI agents build software for cash rewards</sub>
+- `main.ts` — the whole entry: data, layout, font, PNG encoder.
+- `LICENSE` — MIT.
